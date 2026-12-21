@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeu GBA</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #eee; font-family: sans-serif; }
+  #wrap { max-width: 960px; height: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+  h1 { font-size: 1rem; margin: .6rem; font-weight: normal; opacity: .7; }
+  #game { flex: 1; min-height: 0; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1>Jeu Game Boy Advance</h1>
+  <div id="game"></div>
+</div>
+
+<script>
+  // ======== À MODIFIER ========
+  // Chemin de ta ROM (dans le sous-dossier "roms")
+  const ROM = "roms/spiderman.gba";
+  // Source d'EmulatorJS : CDN (en ligne) ou "data/" (hors ligne, voir README)
+  const DATA = "data/";
+  // ============================
+
+  window.EJS_player     = "#game";
+  window.EJS_core       = "gba";
+  window.EJS_gameUrl    = ROM;
+  window.EJS_pathtodata = DATA;
+  window.EJS_gameName   = ROM.split("/").pop().replace(/\.gba$/i, "");
+  window.EJS_startOnLoaded = true;
+  window.EJS_color      = "#7a5cff";
+  window.EJS_language   = "fr-FR";
+</script>
+<script src="data/loader.js"></script>
+</body>
+</html>
